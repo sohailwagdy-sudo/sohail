@@ -1,30 +1,8 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مركز سهل - الحجامة</title><style>*{box-sizing:border-box;font-family:Tahoma}body{margin:0;background:#f2f2f2;padding:10px}h1{text-align:center;color:#0f2c4d;font-size:20px}.tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.tabs button{flex:1;padding:12px 4px;border:0;border-radius:12px;font-weight:bold;background:#ddd;cursor:pointer;min-width:70px}.tabs button.on{background:#217346;color:#fff}input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;margin-bottom:8px}.wrap{background:#fff;border-radius:12px;overflow:auto}table{width:100%;border-collapse:collapse}th{background:#217346;color:#fff;padding:10px}td{padding:10px;text-align:center;border-bottom:1px solid #eee}td.d{font-weight:bold;text-align:right;background:#f9f9f9}button.p{padding:8px 11px;border-radius:20px;border:1px solid #217346;background:#e8f5e9;font-weight:bold;cursor:pointer;margin:2px}.box{background:#fff;border-radius:12px;padding:14px}.dis{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:300px;overflow:auto}.dis div{background:#f7f7f7;padding:10px;border-radius:10px;cursor:pointer}.dis div.on{background:#e8f5e9;border:1px solid #217346;font-weight:bold}.big{width:100%;padding:14px;border:0;border-radius:12px;background:#217346;color:#fff;font-weight:bold;margin-top:10px;cursor:pointer}.big2{width:100%;padding:12px;border:1px solid #217346;border-radius:12px;background:#fff;color:#217346;font-weight:bold;margin-top:8px;cursor:pointer}.warn{background:#ffebee;padding:12px;border-radius:10px;color:#b71c1c;font-weight:bold;display:none;margin:10px 0}.note{background:#fff3cd;padding:10px;border-radius:10px;text-align:center;margin-bottom:10px}.pts{display:flex;flex-wrap:wrap;gap:6px}.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px}#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;flex-direction:column;align-items:center;justify-content:center;padding:16px}#modal.open{display:flex}#modal h2{color:#fff}#modal img{max-width:100%;max-height:70vh;border-radius:12px;background:#fff}.sunnah{background:#e8f5e9;border-radius:12px;padding:14px;margin-bottom:10px}.sunnah h3{margin:0 0 10px;text-align:right}.sn{background:#fff;border-radius:12px;padding:11px;margin-bottom:7px;cursor:pointer;border:1px solid #d8e8dd;text-align:center;font-weight:bold}.cb{background:#e8f5ee;border-radius:12px;padding:11px;margin-top:9px;text-align:center;font-weight:bold;color:#0f5c3f;display:none}.yellow-btn{width:100%;padding:14px;border:0;border-radius:12px;background:#facc15;color:#000;font-weight:bold;font-size:16px;margin-top:4px;cursor:pointer}.upcoming{background:#fffde7;border-radius:12px;padding:14px;margin-top:10px}.al{background:#ff3b30;color:#fff;border-radius:12px;padding:12px;margin-bottom:10px;text-align:center;font-weight:bold;display:none}.wa{display:block;text-align:center;background:#25D366;color:#fff;padding:11px;border-radius:12px;font-weight:bold;text-decoration:none;margin-top:7px}.wa.s2{background:#0f5c3f}
-#lock{position:fixed;inset:0;z-index:999;background:linear-gradient(rgba(0,0,0,.45),rgba(15,61,46,.85)),url('bg.jpg') center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:25px 20px 45px;text-align:center;color:#fff}
-.lock-card{width:100%;max-width:340px;background:rgba(255,255,255,.96);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.lock-card h2{margin:0 0 5px;color:#0f5c3f;font-size:22px}
-.lock-card p{margin:0 0 12px;color:#555;font-size:14px}
-.lock-card input{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;text-align:center;font-size:20px;letter-spacing:4px}
-.lock-card button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:12px;background:#e8c15a;font-weight:bold;font-size:18px;cursor:pointer}
-.lock-logo{width:90px;height:90px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:45px;margin-bottom:12px;box-shadow:0 5px 20px rgba(0,0,0,.4)}
-.lock-phone{margin-top:15px;background:rgba(0,0,0,.5);padding:10px 18px;border-radius:99px;font-weight:bold;letter-spacing:1px;direction:ltr}
 .del-btn{padding:7px 12px;border:0;border-radius:99px;background:#ffebee;color:#c00;font-weight:bold;cursor:pointer;margin-top:8px}
 </style></head><body>
 
-<div id="lock">
-  <div class="lock-logo">🌿</div>
-  <div style="text-shadow:0 2px 10px rgba(0,0,0,.7)">
-    <h2 style="margin:0;font-size:26px">مركز سهل - الحجامة</h2>
-    <p style="margin:5px 0 18px;opacity:.95">مميزات العلاج بالحجامة 🌿</p>
-  </div>
-  <div class="lock-card">
-    <h2>برنامج الحجامة - خاص</h2>
-    <p>أهلاً بيك يا سهيل 🌿 دوس دخول عشان تفتح البرنامج</p>
-    <button onclick="unlockApp()">دخول 🔓</button>
-  </div>
-  <div class="lock-phone">📞 01011795464</div>
-</div>
-
-<div id="app" style="display:none">
+<div id="app">
 <h1>🌿 مركز سهل - نقاط الحجامة</h1>
 <div style="background:#e8f5e9;border-radius:12px;padding:10px;text-align:center;margin-bottom:10px;font-size:13px">دوس على أي نقطة وهتفتح صورتها على طول ✅ من غير ما تختار حاجة</div>
 <div class="tabs"><button id="t1" class="on" onclick="tab('d')">الأمراض</button><button id="t2" onclick="tab('s')">الشبابيك</button><button id="t3" onclick="tab('b')">الحجز 📩</button><button id="t4" onclick="tab('j')">الجلسة 🔥</button><button id="t5" onclick="tab('p')">المرضى 👤</button></div>
@@ -71,15 +49,12 @@ function loadFromSheet(){
     rPat(); RU();
   }).catch(e=>{});
 }
-function unlockApp(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';try{sessionStorage.setItem('sohail_unlocked','1')}catch(e){}}
-try{if(sessionStorage.getItem('sohail_unlocked')==='1'){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block'}}catch(e){}
 var raw="نقط اساسية|GV14,GV12,GV3#تنشيط|BL13,BL25,BL21,BL20,BL15,BL27,BL28,BL23,BL14,BL22,BL19,BL18#آلام الرقبة والأكتاف|BL11,BL44,GB21,SI11,C4-5#عرق النسا|BL34,BL52,BL36,BL57,BL59,GB30,GB29,ST36,LR3#أملاح القدم|BL23,BL61,KL5#خشونة الركبة|BL52,BL40,ST34,ST35,ST36,SP10,EX-LE4#ضعف المناعة|GV10,CV17#آلام البطن|BL21,CV9,ST25,CV5,GV4,BL25,CV12#البروستاتا|BL46,BL52,ST30,GB39,CV5,CV2#الكحة و الرئه|BL13,LU1,CV17,GV10,LI15,BL23,KL27,KL23,ST36#إرتفاع ضغط الدم|GB20,BL52,GV24,GV20,BL46,BL41,BL23,BL21,SI16,LR3,ST36,BL57#المعدة والقرحة|BL21,BL46,CV9,ST25,CV5,CV14,ST11,CV17,CV12#أمراض الكلى|BL23,CV9,CV5,GB25#القولون العصبى|BL46,BL41,BL21,BL24,BL11,CV9,BL25,ST25#الأمساك المزمن|BL52,BL34#التبول الاإرادى|CV9,ST25,CV5,ST27,CV2,ST30,LR10,LR11#الاكتئاب والارق|BL46,GV20,ST36,CV20#إلتهاب فم المعدة|CV14,BL21,CV12#كثرة النوم|GV17#السكر|BL46,BL21,SI11,BL23,CV17,GV10,LR14#كبد ومرارة|LR14,BL46,BL41,BL11,GB29,ST19,ST21,BL18,BL19,GB24#دوالى الساقين|BL34,BL60#دوالى الخصية|BL46,BL52,BL34,ST30#أمراض الجلدية|CV17,GV10,LR3,BL21,BL46#العقم|SP6,BL46,BL52,CV17,GV10,ST30,CV2#الغدة الدرقية|LI18,ST11#الصداع|GV20#الصداع الجيوب|GV23,TE23,BL2#الصداع الضغط|GV24#الصداع الامساك|BL34#الصداع البرد|CV17,LU1,BL13,GV10#الصداع المعدة|BL21,CV12#الصداع الكلى|BL23,GB25#الصداع الكبد|BL46,BL41,BL19,GB24,BL18,LR14#الصداع الفقرات|GB20,C4-5#الصداع التوتر|BL46#الصداع النصفي|GB20,BL46,BL23,ST8#أمراض العين|GV17,GB3,GV24,BL23,GB18,GB1#اللوز والحنجرة|BL11,CV17,GV10,CV23,SI16#ضعف السمع|BL11,TE20,TE18#الجيوب الأنفية|ST3,GV17,CV23,BL2#العصب السابع|ST6,ST7,GB1,SI18,ST4,CV23#عدم التركيز|GB20,GV20#النسيان|GV15#عدم النطق|GV17,BL7,BL8,GB5,CV23#الاقلاع عن التدخين|GB8,GV20,LI20,LU1,KL25,BL13";
 var data=raw.split('#').map(function(x){var p=x.split('|');return [p[0]].concat(p[1].split(','))});
 var shu=[["الرئة","BL13","LU1"],["القولون","BL25","ST25"],["المعدة","BL21","CV12"],["الطحال","BL20","LR13"],["القلب","BL15","CV14"],["الامعاء الدقيقة","BL27","CV4"],["المثانة","BL28","CV3"],["الكلي","BL23","GB25"],["غشاء القلب","BL14","CV17"],["المسخن الثلاثي","BL22","CV5"],["المرارة","BL19","GB24"],["الكبد","BL18","LR14"]];
 var W={"السكر":"⚠️ سكر: قيس السكر قبل الجلسة، الجروح بتلم ببطء، عقم كويس","إرتفاع ضغط الدم":"⚠️ ضغط: قيس الضغط، لو عالي جدا أجل الجلسة","أمراض الكلى":"⚠️ كلى: بيغسل ولا لأ؟","كبد ومرارة":"⚠️ كبد: احتياطات تعقيم زيادة","العقم":"⚠️ لو ممكن تكون حامل اسألها الأول"};
 var INS=["الاستحمام بعد 5 ساعات فيما فوق","ممنوع سمك - لبن - بيض 24 ساعة","ممنوع مجهود 24 ساعة","ممنوع رياضة","ممنوع جماع","ممنوع أكل كتير"];
 var sel={},cur=null;
-// ===== حساب النقط الفعلي يمين + شمال =====
 function pointCount(c){ c=(c||'').trim().toUpperCase(); if(c.indexOf('GV')===0 || c.indexOf('CV')===0) return 1; return 2; }
 function totalPoints(list){ var t=0; for(var i=0;i<list.length;i++) t+=pointCount(list[i]); return t; }
 function getSelectedUniq(){ var all=[]; Object.keys(sel).forEach(function(k){ var r=data[k]; for(var i=1;i<r.length;i++) all.push(r[i]) }); var u=[],s={}; all.forEach(function(c){ if(!s[c]){s[c]=1;u.push(c)} }); return {uniq:u, total:totalPoints(u), allCount:all.length}; }
