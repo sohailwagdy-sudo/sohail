@@ -67,6 +67,44 @@
 <div id="ppg" style="display:none"><div class="box"><input id="sp" placeholder="ابحث برقم التليفون أو الاسم..." onkeyup="rPat()"><div id="pl"></div></div></div>
 </div>
 <div id="modal"><h2 id="mt"></h2><img id="mi"><p id="mm" style="color:#ffcc00;text-align:center;padding:0 10px"></p><button onclick="document.getElementById('modal').classList.remove('open')" style="padding:12px 28px;border-radius:20px;border:0;font-weight:bold">اغلاق</button></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBY8tP93d6dGe-F3WKhWGi2mxTCvdDU48U",
+  authDomain: "hijama-e390d.firebaseapp.com",
+  projectId: "hijama-e390d",
+  storageBucket: "hijama-e390d.firebasestorage.app",
+  messagingSenderId: "717949774514",
+  appId: "1:717949774514:web:f68ffab2f745696345f7ab"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+window.__cloudSave = async (key, list) => { try{ await setDoc(doc(db, key, "main"), {list: list}); }catch(e){} };
+window.__cloudLoaded = false;
+onSnapshot(doc(db, "sahel_bookings", "main"), (s)=>{
+  if(s.exists()){
+    try{
+      const newList = JSON.stringify(s.data().list||[]);
+      if(localStorage.getItem('sahel_bookings') !== newList){
+        localStorage.setItem('sahel_bookings', newList);
+        if(window.__cloudLoaded){ try{RU();}catch(e){} }
+      }
+    }catch(e){}
+  }
+});
+onSnapshot(doc(db, "hp", "main"), (s)=>{
+  if(s.exists()){
+    try{
+      const newList = JSON.stringify(s.data().list||[]);
+      if(localStorage.getItem('hp') !== newList){
+        localStorage.setItem('hp', newList);
+        if(window.__cloudLoaded){ try{rPat();}catch(e){} }
+      }
+    }catch(e){}
+  }
+});
+</script>
 <script>
 function unlockApp(){var v=document.getElementById('appPass').value.trim();if(v==='719595'){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';try{sessionStorage.setItem('sohail_unlocked','1')}catch(e){}}else{document.getElementById('lockMsg').style.display='block';document.getElementById('appPass').value='';document.getElementById('appPass').focus()}}
 var REVIEW="https://g.page/r/CYmQ5FiTRBocEBM/review";
@@ -78,8 +116,8 @@ var INS=["الاستحمام بعد 5 ساعات فيما فوق","ممنوع س
 var sel={},cur=null,selPts={};
 function F12(t){if(!t)return "";var a=t.split(':');var h=parseInt(a[0],10);var m=a[1]||'00';var ap=h>=12?'مساءً':'صباحاً';var h12=h%12;if(h12===0)h12=12;return h12+':'+m+' '+ap;}
 function showTime12(){var v=document.getElementById('ntime').value;var el=document.getElementById('timeHint');if(v){el.textContent='🕐 اخترت: الساعة '+F12(v);}else{el.textContent='🕐 اختار وقت الحجز - هيظهر بنظام 12 ساعة: 9 مساءً / 7 مساءً / 1 صباحاً';}}
-function getP(){try{return JSON.parse(localStorage.getItem('hp')||'[]')}catch(e){return[]}}function saveP(p){try{localStorage.setItem('hp',JSON.stringify(p))}catch(e){alert('التخزين مقفول في المتصفح ده')}}
-function getB(){try{return JSON.parse(localStorage.getItem('sahel_bookings')||'[]')}catch(e){return[]}}function saveB(l){localStorage.setItem('sahel_bookings',JSON.stringify(l))}
+function getP(){try{return JSON.parse(localStorage.getItem('hp')||'[]')}catch(e){return[]}}function saveP(p){try{localStorage.setItem('hp',JSON.stringify(p))}catch(e){}; if(window.__cloudSave) window.__cloudSave('hp',p);}
+function getB(){try{return JSON.parse(localStorage.getItem('sahel_bookings')||'[]')}catch(e){return[]}}function saveB(l){localStorage.setItem('sahel_bookings',JSON.stringify(l)); if(window.__cloudSave) window.__cloudSave('sahel_bookings',l);}
 function btn(c){var b=document.createElement('button');b.className='p';b.textContent=c;b.onclick=function(){openP(c)};return b}
 function init(){var t=document.getElementById('b1');data.forEach(function(r){var tr=document.createElement('tr');var a=document.createElement('td');a.className='d';a.textContent=r[0];tr.appendChild(a);var b=document.createElement('td');for(var i=1;i<r.length;i++)b.appendChild(btn(r[i]));tr.appendChild(b);t.appendChild(tr)});var t2=document.getElementById('b2');shu.forEach(function(r){var tr=document.createElement('tr');var a=document.createElement('td');a.textContent=r[0];tr.appendChild(a);var b=document.createElement('td');b.appendChild(btn(r[1]));tr.appendChild(b);var c=document.createElement('td');c.appendChild(btn(r[2]));tr.appendChild(c);t2.appendChild(tr)});rList();rAllPts();rPat();RU();RS();var mp2=localStorage.getItem('sahel_myPhone');if(mp2)document.getElementById('mp').value=mp2;}
 function tab(n){var map={d:'pd',s:'ps',b:'pb',j:'pj',p:'ppg'};['pd','ps','pb','pj','ppg'].forEach(function(id){document.getElementById(id).style.display=(map[n]===id)?'block':'none'});['t1','t2','t3','t4','t5'].forEach(function(id,i){document.getElementById(id).className=(['d','s','b','j','p'][i]===n)?'on':''});document.getElementById('sr').style.display=(n==='j'||n==='p'||n==='b')?'none':'block';if(n==='b')RU()}
@@ -119,5 +157,5 @@ function DU(s){if(!s)return 999;var t=new Date();t.setHours(0,0,0,0);var g=new D
 function SV(){var nm=document.getElementById('nm').value.trim()||'بدون اسم';var ph=document.getElementById('ph').value.trim();if(!ph){alert('اكتب رقم العميل');return;}var nd=document.getElementById('nd').value;var nt=document.getElementById('nt').value;var tm=document.getElementById('ntime').value||'';var mp=document.getElementById('mp').value.trim();if(mp)localStorage.setItem('sahel_myPhone',mp);var lb="";if(nt=='second')lb='التانية - بعد 15 يوم';if(nt=='third')lb='التالتة - بعد 30 يوم';if(nt=='sunnah')lb='🌙 يوم سُنّة';if(nt=='custom')lb='جلسة مخصصة';if(nt=='none')lb='جلسة واحدة بس';if(tm)lb+=' - الساعة '+F12(tm);var list=getB();list.unshift({id:Date.now().toString(),name:nm,phone:ph,nextDate:nd,nextLabel:lb,bookTime:tm,bookTime12:F12(tm),codes:(cur?cur.uniq.slice():[]),createdAt:new Date().toISOString()});saveB(list);document.getElementById('bmsg').innerText='تم حفظ الحجز ✅ '+nm+' - '+lb+' - '+(nd?FD(nd):'');document.getElementById('nm').value='';document.getElementById('ph').value='';document.getElementById('nd').value='';document.getElementById('nt').value='none';document.getElementById('ntime').value='';document.getElementById('cb').style.display='none';document.getElementById('timeHint').textContent='🕐 اختار وقت الحجز - هيظهر بنظام 12 ساعة: 9 مساءً / 7 مساءً / 1 صباحاً';RU();}
 function RU(){var a=getB();var up=[];for(var i=0;i<a.length;i++)if(a[i].nextDate&&DU(a[i].nextDate)>=0)up.push(a[i]);up.sort(function(x,y){return DU(x.nextDate)-DU(y.nextDate);});var box=document.getElementById('ul');var al=document.getElementById('al');var has=false;for(var k=0;k<up.length;k++)if(DU(up[k].nextDate)==1||DU(up[k].nextDate)==0)has=true;al.style.display=has?'block':'none';if(!up.length){box.innerHTML='مفيش جلسات قادمة';return;}var mp=localStorage.getItem('sahel_myPhone')||"";var h="";for(var j=0;j<up.length;j++){var s=up[j];var df=DU(s.nextDate);var lb=df==0?'اليوم 🔴':df==1?'بكرة 🟡':'بعد '+df+' يوم';var timeTxt=s.bookTime12||(s.bookTime?F12(s.bookTime):'');var cm="أهلاً "+s.name+" 🌿 بنفكرك بميعاد جلسة الحجامة "+(s.nextLabel||'')+" - "+FD(s.nextDate)+(timeTxt?" - الساعة "+timeTxt:"");var cl=s.phone?"https://wa.me/"+PH(s.phone)+"?text="+encodeURIComponent(cm):"";var mm="تذكير 🔔 بكرة جلسة مع "+s.name+" - "+FD(s.nextDate)+(timeTxt?" - الساعة "+timeTxt:"")+" رقمه: "+(s.phone||"")+" النقط: "+(s.codes||[]).join(" - ");var ml=mp?"https://wa.me/"+PH(mp)+"?text="+encodeURIComponent(mm):"";h+='<div style="border-bottom:1px solid #eee;padding:9px 0"><b>👤 '+s.name+'</b> - '+(s.nextLabel||'')+' - '+FD(s.nextDate)+' ('+lb+')'+(timeTxt?'<br>🕐 الساعة '+timeTxt:'')+'<br><span style="font-size:13px">📞 '+(s.phone||'مفيش رقم')+' | '+(s.codes||[]).join(' - ')+'</span>'+(cl?'<a class="wa" href="'+cl+'" target="_blank">💬 تذكير العميل واتساب</a>':'')+(ml?'<a class="wa s2" href="'+ml+'" target="_blank">🔔 تذكير لنفسي</a>':'')+'<button class="big2" onclick="delBooking(\''+s.id+'\')">حذف الحجز</button></div>';}box.innerHTML=h;}
 function delBooking(id){if(!confirm('متأكد تمسح الحجز ده؟'))return;saveB(getB().filter(function(x){return x.id!==id}));RU();}
-init();
+init(); window.__cloudLoaded = true;
 </script></body></html>
